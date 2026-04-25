@@ -1,0 +1,224 @@
+:root {
+  --primary: #6D28D9;
+  --bg: #0F172A;
+  --card: #1E293B;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --danger: #EF4444;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header */
+header {
+  background: var(--card);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav h1 a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-links a:hover,.nav-links a:focus {
+  color: var(--text);
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* Grid de eventos */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+/* Tarjeta */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { transform: translateY(-4px); }
+.card:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.card-body {
+  padding: 1rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-category {
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.card h3 {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+.card-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.card-price {
+  font-weight: 700;
+  margin-top: auto;
+}
+.badge-soldout {
+  background: var(--danger);
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+}
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  text-align: center;
+  margin-top: 1rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn:hover,.btn:focus {
+  opacity: 0.9;
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Detalle */
+.event-detail {
+  padding: 2rem 0;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.gallery img:first-child { grid-row: span 2; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+.detail-info h2 { margin-bottom: 1rem; }
+.detail-aside {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+/* Formulario */
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.form-group input,.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.form-group input:focus,.form-group textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+.error { color: var(--danger); font-size: 0.9rem; margin-top: 0.25rem; }
+.success {
+  background: #10B981;
+  color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+/* Breakpoints pedidos */
+@media (max-width: 1200px) {
+ .detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+ .gallery { grid-template-columns: 1fr 1fr; }
+ .gallery img:first-child { grid-column: span 2; grid-row: span 1; }
+ .detail-aside { position: static; }
+}
+@media (max-width: 480px) {
+ .grid { grid-template-columns: 1fr; }
+ .gallery { grid-template-columns: 1fr; }
+ .gallery img:first-child { grid-column: span 1; }
+  nav { flex-direction: column; gap: 1rem; }
+}
+
+/* Accesibilidad */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
